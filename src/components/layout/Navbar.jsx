@@ -1,6 +1,6 @@
 import React from 'react';
 import GlassCard from '../glass/GlassCard';
-import { Sparkles, EyeOff, Zap, ShieldCheck } from 'lucide-react';
+import { Sparkles, EyeOff, Zap } from 'lucide-react';
 
 export default function Navbar({
   effectsEnabled,
@@ -39,21 +39,21 @@ export default function Navbar({
       {/* Brand Badge */}
       <a
         href="#"
-        className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-2xl glass-panel bg-slate-950/70 border-white/15 text-white shadow-xl hover:border-white/30 transition-all backdrop-blur-xl group"
+        className="pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-2xl glass-panel bg-slate-950/85 border-white/20 text-white shadow-xl hover:border-white/40 transition-all backdrop-blur-xl group"
       >
-        <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-        <span className="font-mono font-bold text-sm tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-          MM // DEV
+        <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="font-mono font-bold text-xs tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+          MAHATHI MUTHUKKUMAR
         </span>
       </a>
 
       {/* Center Nav Links */}
-      <nav className="pointer-events-auto hidden md:flex items-center gap-1 px-3 py-1.5 rounded-2xl glass-panel bg-slate-950/70 border-white/15 text-slate-300 shadow-xl backdrop-blur-xl text-xs font-mono">
+      <nav className="pointer-events-auto hidden md:flex items-center gap-1 px-3 py-1.5 rounded-2xl glass-panel bg-slate-950/85 border-white/20 text-slate-200 shadow-xl backdrop-blur-xl text-xs font-mono font-medium">
         {navLinks.map((link) => (
           <a
             key={link.name}
             href={link.href}
-            className="px-3 py-1 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="px-3 py-1 rounded-xl text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
           >
             {link.name}
           </a>
@@ -68,12 +68,12 @@ export default function Navbar({
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-mono transition-all border shadow-lg backdrop-blur-xl ${
             recruiterMode
               ? 'bg-amber-400 text-black font-bold border-amber-300 shadow-amber-500/30'
-              : 'glass-panel bg-slate-950/70 text-slate-300 border-white/15 hover:text-white hover:border-white/30'
+              : 'glass-panel bg-slate-950/85 text-slate-200 border-white/20 hover:text-white hover:border-white/40'
           }`}
           title="Recruiter Mode: Disables heavy WebGL for lightning-fast review"
         >
           <Zap className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Recruiter Mode</span>
+          <span className="hidden sm:inline">Recruiter View</span>
         </button>
 
         {/* Effects Toggle Button */}
@@ -84,8 +84,8 @@ export default function Navbar({
             recruiterMode
               ? 'opacity-40 cursor-not-allowed glass-panel bg-slate-950/50 text-slate-500 border-white/10'
               : effectsEnabled
-              ? 'glass-panel bg-cyan-950/60 text-cyan-300 border-cyan-400/30 shadow-cyan-500/10'
-              : 'glass-panel bg-slate-950/70 text-slate-400 border-white/15 hover:text-white'
+              ? 'glass-panel bg-cyan-950/70 text-cyan-300 border-cyan-400/40 shadow-cyan-500/10'
+              : 'glass-panel bg-slate-950/85 text-slate-400 border-white/20 hover:text-white'
           }`}
           title="Toggle 3D WebGL particle effects and background shaders"
         >

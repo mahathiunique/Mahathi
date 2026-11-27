@@ -38,35 +38,35 @@ export default function ContactConsole() {
 
   return (
     <div className="relative w-full max-w-3xl mx-auto py-16 px-4">
-      {/* Background radial glow converging on the CTA */}
+      {/* Background ambient radial glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px]" />
 
       <GlassCard
-        className="border-white/20 bg-slate-950/70 p-8 md:p-12 backdrop-blur-2xl shadow-2xl relative z-10"
+        className="glass-panel-elevated p-8 md:p-12 shadow-2xl relative z-10 border-white/20"
         accentColor="rgba(255, 183, 3, 0.25)"
-        maxTilt={5}
+        maxTilt={4}
       >
-        {/* Terminal Header */}
+        {/* Header */}
         <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-8">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-            <span className="text-xs font-mono uppercase tracking-widest text-slate-400">
-              EVENT HORIZON // TERMINAL DISPATCH
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">
+              COMMUNICATIONS // DIRECT DISPATCH
             </span>
           </div>
           <button
             onClick={copyEmail}
-            className="flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1 rounded-full border border-white/10 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-200 hover:text-white bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full border border-white/15 transition-all shadow-md"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied' : 'Copy Email'}</span>
+            <span>{copied ? 'Copied to Clipboard' : 'Copy Email'}</span>
           </button>
         </div>
 
-        {/* Central Bold Call To Action */}
+        {/* Central Call To Action */}
         <div className="text-center mb-8">
-          <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">
-            [ CONTACT CONSOLE ]
+          <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
+            INITIATE CONVERSATION
           </span>
           <h2 className="text-3xl md:text-5xl font-black text-white mt-2 tracking-tight">
             Let's build something <br className="hidden md:inline" />
@@ -74,56 +74,56 @@ export default function ContactConsole() {
               worth remembering.
             </span>
           </h2>
-          <p className="text-sm text-slate-400 mt-3 max-w-md mx-auto">
-            Available for mission-critical software engineering, ML engineering, and high-performance product systems.
+          <p className="text-sm text-slate-300 mt-3 max-w-md mx-auto leading-relaxed">
+            Available for full-time roles and high-impact engineering teams in machine learning, AI research, and distributed software systems.
           </p>
         </div>
 
         {/* Form Submission */}
         {formSubmitted ? (
-          <div className="p-8 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center animate-fade-in">
+          <div className="p-8 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-center animate-fade-in">
             <Sparkles className="w-8 h-8 text-amber-400 mx-auto mb-2" />
-            <h4 className="text-lg font-bold text-white">Transmission Received</h4>
+            <h4 className="text-lg font-bold text-white">Transmission Dispatched</h4>
             <p className="text-xs text-slate-300 mt-1">
-              Thank you for reaching out. Your message has been logged into the queue.
+              Thank you for reaching out, Mahathi has received your note and will follow up shortly.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono text-slate-400 mb-1">YOUR NAME</label>
+                <label className="block text-xs font-mono text-slate-300 font-semibold mb-1">YOUR NAME</label>
                 <input
                   type="text"
                   required
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  placeholder="Ada Lovelace"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/60 focus:bg-white/10 transition-all font-sans"
+                  placeholder="e.g. Dr. Alan Turing"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/80 focus:bg-slate-900 transition-all font-sans"
                 />
               </div>
               <div>
-                <label className="block text-xs font-mono text-slate-400 mb-1">EMAIL ADDRESS</label>
+                <label className="block text-xs font-mono text-slate-300 font-semibold mb-1">EMAIL ADDRESS</label>
                 <input
                   type="email"
                   required
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  placeholder="ada@computing.org"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/60 focus:bg-white/10 transition-all font-sans"
+                  placeholder="alan@turing.ac.uk"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/80 focus:bg-slate-900 transition-all font-sans"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">MESSAGE / INQUIRY</label>
+              <label className="block text-xs font-mono text-slate-300 font-semibold mb-1">MESSAGE / PROPOSAL</label>
               <textarea
                 required
                 rows={4}
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                placeholder="Tell me about the engineering challenge, team, or venture you're building..."
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/60 focus:bg-white/10 transition-all font-sans resize-none"
+                placeholder="Share details about the engineering challenge, open position, or team mission..."
+                className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/80 focus:bg-slate-900 transition-all font-sans resize-none"
               />
             </div>
 
@@ -132,22 +132,22 @@ export default function ContactConsole() {
               className="w-full py-4 rounded-xl font-mono text-sm font-bold text-black bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300 hover:brightness-110 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20"
             >
               <Send className="w-4 h-4" />
-              <span>TRANSMIT DISPATCH INTO SINGULARITY</span>
+              <span>SEND TRANSMISSION</span>
             </button>
           </form>
         )}
 
         {/* Social Links Footer */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-          <div className="text-xs font-mono text-slate-500">
-            LOC // CHENNAI, IN • REMOTE READY
+          <div className="text-xs font-mono text-slate-400 font-medium">
+            LOCATION // CHENNAI, INDIA • OPEN TO GLOBAL REMOTE &amp; RELOCATION
           </div>
           <div className="flex items-center gap-3">
             <a
               href="https://github.com"
               target="_blank"
               rel="noreferrer"
-              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
             >
               <GithubIcon />
             </a>
@@ -155,13 +155,13 @@ export default function ContactConsole() {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
             >
               <LinkedinIcon />
             </a>
             <a
               href={`mailto:${emailAddress}`}
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
             >
               <Mail className="w-4 h-4" />
             </a>

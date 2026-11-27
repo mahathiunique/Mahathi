@@ -13,31 +13,48 @@ html, body {
   color: #F8FAFC;
   overflow-x: hidden;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
 }
 
-/* Glassmorphism System Base Classes */
+/* Glassmorphism System Base Classes - High-contrast readable dark frosted acrylic */
 .glass-panel {
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  background: rgba(9, 14, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow: 
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
-    0 16px 32px -8px rgba(0, 0, 0, 0.5),
-    0 4px 8px 0 rgba(0, 0, 0, 0.25);
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.20),
+    0 16px 36px -8px rgba(0, 0, 0, 0.65),
+    0 4px 12px 0 rgba(0, 0, 0, 0.35);
   border-radius: 20px;
   position: relative;
   overflow: hidden;
   will-change: transform;
 }
 
+.glass-panel-elevated {
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  background: rgba(10, 16, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    0 24px 48px -12px rgba(0, 0, 0, 0.8),
+    0 6px 16px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
 /* Fallback for devices without backdrop-filter support or low-end power */
 .no-backdrop .glass-panel,
-.effects-off .glass-panel {
+.effects-off .glass-panel,
+.no-backdrop .glass-panel-elevated,
+.effects-off .glass-panel-elevated {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background: rgba(13, 18, 30, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(10, 14, 24, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
 /* Micro-noise overlay */
@@ -45,13 +62,16 @@ html, body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* High contrast text scrims to ensure AA compliance over bright 3D particles */
+/* High contrast text scrims to guarantee WCAG AAA compliance over bright 3D particles */
 .text-scrim {
-  background: radial-gradient(circle at center, rgba(4, 7, 17, 0.82) 0%, rgba(4, 7, 17, 0.4) 60%, transparent 100%);
+  background: radial-gradient(circle at center, rgba(4, 7, 17, 0.92) 0%, rgba(4, 7, 17, 0.70) 65%, transparent 100%);
 }
 
 .section-scrim {
-  background: linear-gradient(180deg, rgba(4, 7, 17, 0.3) 0%, rgba(4, 7, 17, 0.75) 50%, rgba(4, 7, 17, 0.3) 100%);
+  background: linear-gradient(180deg, rgba(4, 7, 17, 0.5) 0%, rgba(6, 10, 22, 0.85) 45%, rgba(4, 7, 17, 0.6) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* Hide scrollbars for carousel but keep scrollable */

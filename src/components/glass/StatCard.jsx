@@ -61,17 +61,17 @@ export default function StatCard({ stat, index }) {
   return (
     <div ref={cardRef} className="w-full">
       <GlassCard
-        className="h-full flex flex-col justify-between border-white/15 bg-white/[0.04] p-5 md:p-6 backdrop-blur-xl"
-        accentColor={`${stat.accent}25`}
+        className="h-full flex flex-col justify-between border-white/20 bg-slate-950/85 p-5 md:p-6 backdrop-blur-2xl shadow-2xl glass-panel-elevated"
+        accentColor={`${stat.accent}30`}
         maxTilt={6}
       >
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-mono font-medium tracking-wider text-slate-400 uppercase">
-            STAT // 0{index + 1}
+          <span className="text-[10px] font-mono font-bold tracking-widest text-slate-300 uppercase">
+            HONOR // 0{index + 1}
           </span>
           <span
-            className="h-2 w-2 rounded-full animate-ping"
-            style={{ backgroundColor: stat.accent }}
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: stat.accent, boxShadow: `0 0 10px ${stat.accent}` }}
           />
         </div>
 
@@ -83,13 +83,13 @@ export default function StatCard({ stat, index }) {
             {formatDisplay(count)}
             <span style={{ color: stat.accent }}>{stat.suffix}</span>
           </div>
-          <div className="mt-1 text-base md:text-lg font-semibold text-slate-200">
+          <div className="mt-1.5 text-sm md:text-base font-bold text-slate-100">
             {stat.label}
           </div>
         </div>
 
-        <div className="mt-2 text-xs font-medium text-slate-400 flex items-center gap-1.5">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-500" />
+        <div className="mt-2 text-xs font-medium text-slate-300 flex items-center gap-1.5">
+          <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: stat.accent }} />
           {stat.subtext}
         </div>
       </GlassCard>
