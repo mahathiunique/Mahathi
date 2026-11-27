@@ -1,3 +1,19 @@
+export const CONTACT_INFO = {
+  name: 'Mahathi Muthukkumar',
+  title: 'AI Research & Systems Engineer',
+  email: 'mahathim.csbs2024@citchennai.net',
+  phone: '+91 9840751242',
+  phoneRaw: '9840751242',
+  phoneHref: 'tel:+919840751242',
+  whatsappHref: 'https://wa.me/919840751242?text=Hi%20Mahathi,%20viewed%20your%20portfolio',
+  github: 'https://github.com/mahathiunique',
+  linkedin: 'https://www.linkedin.com/in/mahathi-muthu-a20b2a312/',
+  leetcode: 'https://leetcode.com/u/mahathi6/',
+  codechef: 'https://www.codechef.com/users/minhui6',
+  location: 'Chennai, India • Open to Global Relocation & Remote',
+  institution: 'Chennai Institute of Technology (CIT Chennai)',
+};
+
 export const PORTFOLIO_STATS = [
   {
     id: 'leetcode',
@@ -5,7 +21,9 @@ export const PORTFOLIO_STATS = [
     suffix: '+',
     label: 'LeetCode Problems Solved',
     subtext: 'Knight Badge • Top 5% Globally',
-    accent: '#FF6B35'
+    accent: '#FFA116',
+    href: 'https://leetcode.com/u/mahathi6/',
+    linkText: 'leetcode.com/u/mahathi6'
   },
   {
     id: 'records',
@@ -232,25 +250,25 @@ export const SKILLS = [
 
 export const ACHIEVEMENTS = [
   {
-    title: '₹1,70,000 ODOO Combat Win',
-    subtitle: 'National Hackathon Champions (1st Place)',
-    desc: 'Led a multidisciplinary engineering team to champion an end-to-end enterprise logistics optimization platform with live graph vehicle routing algorithms.'
-  },
-  {
     title: '800+ LeetCode Solved',
     subtitle: 'Knight Badge (Top 5% Worldwide)',
-    desc: 'Demonstrated deep proficiency in dynamic programming, advanced graph algorithms, segment trees, and time-critical computational complexity.'
+    desc: 'Demonstrated deep proficiency in dynamic programming, advanced graph algorithms, segment trees, and time-critical computational complexity.',
+    href: 'https://leetcode.com/u/mahathi6/',
+    linkText: 'leetcode.com/u/mahathi6',
+    accent: '#FFA116'
+  },
+  {
+    title: 'CodeChef Competitor',
+    subtitle: 'Handle: @minhui6',
+    desc: 'Active competitive coder solving hard algorithmic problems under timed global contests using high-performance C++.',
+    href: 'https://www.codechef.com/users/minhui6',
+    linkText: 'codechef.com/users/minhui6',
+    accent: '#D18B47'
+  },
+  {
+    title: '₹1,70,000 ODOO Combat Win',
+    subtitle: 'National Hackathon Champions (1st Place)',
+    desc: 'Led a multidisciplinary engineering team to champion an end-to-end enterprise logistics optimization platform with live graph vehicle routing algorithms.',
+    accent: '#FFB703'
   }
 ];
-
-export const CONTACT_INFO = {
-  name: 'Mahathi Muthukkumar',
-  title: 'AI Research & Systems Engineer',
-  email: 'mahathim.csbs2024@citchennai.net',
-  phone: '+91 9840751242',
-  phoneHref: 'tel:+919840751242',
-  github: 'https://github.com/mahathiunique',
-  linkedin: 'https://www.linkedin.com/in/mahathi-muthu-a20b2a312/',
-  location: 'Chennai, India • Open to Global Relocation & Remote',
-  institution: 'Chennai Institute of Technology (CIT Chennai)',
-};
